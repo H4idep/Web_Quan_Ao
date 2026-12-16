@@ -9,7 +9,7 @@
 
 require("dotenv").config();
 
-const pool = require("../config/database");
+const pool = require("../src/config/database");
 
 async function main() {
     const [orderNumber, amountArg, urlArg] = process.argv.slice(2);
