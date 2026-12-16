@@ -1,4 +1,4 @@
-const snapshot = require("../data/vietnam-addresses.json");
+const snapshot = require("../../data/vietnam-addresses.json");
 
 const addressCatalog = Object.create(null);
 

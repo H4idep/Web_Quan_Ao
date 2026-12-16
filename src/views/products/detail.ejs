@@ -17,6 +17,8 @@
 </head>
 
 <body class="product-detail-page">
+    <%- include("../partials/header") %>
+
     <% function imagePath(value) { if (typeof value !=="string" ) { return "" ; } let imageUrl=value.trim(); if
         (!imageUrl) { return "" ; } imageUrl=imageUrl.split("\\").join("/"); if ( imageUrl.startsWith("https://") ||
         imageUrl.startsWith("http://") ) { return imageUrl; } if (imageUrl.startsWith("//")) { return "" ; } if
