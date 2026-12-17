@@ -1,4 +1,5 @@
 const pool = require("../config/database");
+const productFashionAttributes = require("../utils/productFashionAttributes");
 
 // Chỉ lấy tên bảng từ danh sách cố định, không lấy từ request.
 const tables = {
@@ -389,6 +390,17 @@ const AdminModel = {
             }
 
             await connection.commit();
+            await productFashionAttributes.save(productId, {
+                garment_type: data.garment_type,
+                fashion_gender: data.fashion_gender,
+                seasons: data.seasons,
+                styles: data.styles,
+                occasions: data.occasions,
+                material: data.material,
+                thickness: data.thickness,
+                warmth: data.warmth,
+                breathability: data.breathability,
+            });
             return productId;
         } catch (error) {
             await connection.rollback();
@@ -410,6 +422,7 @@ const AdminModel = {
             [id]
         );
 
+        if (kind === "products" && result.affectedRows) await productFashionAttributes.remove(id);
         return result.affectedRows;
     }
 };

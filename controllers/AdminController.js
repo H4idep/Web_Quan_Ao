@@ -1,4 +1,5 @@
 const AdminModel = require("../models/AdminModel");
+const productFashionAttributes = require("../utils/productFashionAttributes");
 
 const {
     text,
@@ -31,6 +32,9 @@ function redirectWithFlash(req, res, next, url, type, message) {
 }
 
 async function renderForm(res, kind, item, errors = {}, status = 200) {
+    if (kind === "products" && item.id) {
+        item = { ...await productFashionAttributes.get(item.id), ...item };
+    }
     const categories = kind === "products"
         ? await AdminModel.categoryOptions()
         : [];
@@ -109,6 +113,15 @@ const AdminController = {
                     price: "",
                     stock: "0",
                     image_url: "",
+                    garment_type: "",
+                    fashion_gender: "",
+                    seasons: "",
+                    styles: "",
+                    occasions: "",
+                    material: "",
+                    thickness: "",
+                    warmth: "",
+                    breathability: "",
                     variants: []
                 });
             } catch (error) {
