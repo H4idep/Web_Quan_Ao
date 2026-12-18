@@ -1,5 +1,5 @@
 const ChatModel = require("../models/ChatModel");
-const ollama = require("../services/ollama");
+const ollama = require("../../services/ollama");
 const { parseIntent, mergeIntent, getCategoryTerms, normalize } = require("../utils/chatIntent");
 
 const MAX_HISTORY = 6;
