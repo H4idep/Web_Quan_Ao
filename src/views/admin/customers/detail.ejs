@@ -207,12 +207,13 @@
                         <th>Địa chỉ giao hàng</th>
                         <th>Tổng tiền</th>
                         <th>Trạng thái</th>
+                        <th>Chi tiết</th>
                     </tr>
                 </thead>
                 <tbody>
                     <% if (!orders.rows.length) { %>
                         <tr>
-                            <td colspan="6" class="empty">
+                            <td colspan="7" class="empty">
                                 Chưa có đơn hàng được liên kết với khách hàng này.
                             </td>
                         </tr>
@@ -243,6 +244,7 @@
                                     <td>
                                         <%= orderStatuses[order.status] || order.status %>
                                     </td>
+                                    <td><a class="btn small" href="/admin/customers/<%= customer.id %>/orders/<%= order.id %>">Xem chi tiết</a></td>
                                 </tr>
                                 <% }) %>
                 </tbody>

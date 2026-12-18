@@ -62,6 +62,7 @@ router.get("/coupons", AdminCouponController.index);
 router.get("/coupons/create", AdminCouponController.createForm);
 router.post("/coupons", AdminCouponController.create);
 router.get("/coupons/:id", AdminCouponController.detail);
+router.post("/coupons/:id", AdminCouponController.update);
 router.put("/coupons/:id", AdminCouponController.update);
 router.patch("/coupons/:id/toggle", AdminCouponController.toggle);
 router.delete("/coupons/:id", AdminCouponController.remove);

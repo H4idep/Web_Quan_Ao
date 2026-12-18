@@ -24,20 +24,27 @@
     }
 
     async function sendForm(form, method) {
+        const normalizedMethod = String(method).replace(/[\"']/g, "").trim().toUpperCase();
+        if (!["POST", "PUT", "PATCH", "DELETE"].includes(normalizedMethod)) {
+            throw new Error(`Invalid coupon request method: ${String(method)}`);
+        }
         const token = form.querySelector('[name="_csrf"]')?.value || "";
         const headers = {
             "X-CSRF-Token": token,
             "Accept": "application/json"
         };
-        const options = { method, headers };
+        const options = { method: normalizedMethod, headers };
 
-        if (method === "PUT") {
+        if (form.id === "couponForm") {
             headers["Content-Type"] = "application/x-www-form-urlencoded;charset=UTF-8";
             options.body = new URLSearchParams(new FormData(form)).toString();
         }
 
         const response = await fetch(form.action, options);
         const raw = await response.text();
+        if (response.redirected || !response.headers.get("content-type")?.includes("application/json")) {
+            throw new Error(`Unexpected response: HTTP ${response.status}, ${response.url}`);
+        }
         let payload;
         try {
             payload = JSON.parse(raw);
@@ -47,11 +54,11 @@
 
         if (!response.ok) {
             showFieldErrors(payload.errors);
-            showNotice(payload.message || "Yêu cầu không thành công.");
+            showNotice(payload.message || `Yêu cầu thất bại (HTTP ${response.status}).`);
             return false;
         }
 
-        if (method === "PUT") {
+        if (form.id === "couponForm") {
             window.location.assign("/admin/coupons");
             return true;
         }
@@ -66,7 +73,7 @@
             event.preventDefault();
 
             const method = form.dataset.apiMethod;
-            if (method === "PUT") {
+            if (form.id === "couponForm") {
                 clearFieldErrors();
                 if (!form.reportValidity()) return;
                 const code = form.querySelector('[name="code"]');
@@ -83,8 +90,13 @@
 
             try {
                 await sendForm(form, method);
-            } catch {
-                showNotice("Không thể kết nối máy chủ. Vui lòng thử lại.");
+            } catch (error) {
+                console.error("Coupon request failed:", error);
+                showNotice(error instanceof TypeError
+                    ? "Không thể kết nối máy chủ. Kiểm tra kết nối mạng rồi thử lại."
+                    : error.message.startsWith("Unexpected response:")
+                        ? "Máy chủ trả về phản hồi không hợp lệ. Kiểm tra phiên đăng nhập hoặc tải lại trang."
+                        : "Không thể xử lý phản hồi từ máy chủ. Vui lòng thử lại.");
             }
         });
     });

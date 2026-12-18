@@ -132,6 +132,22 @@
                                             </div>
                                         </div>
 
+                                        <section class="panel form-panel">
+                                            <h3>Thuộc tính tư vấn thời trang</h3>
+                                            <p class="muted">Thông tin được lưu riêng trong tệp của ứng dụng, không thêm cột vào database. Để trống thuộc tính chưa xác minh.</p>
+                                            <div class="two-columns">
+                                                <div class="field"><label>Loại trang phục</label><input name="garment_type" maxlength="60" value="<%= item.garment_type || '' %>" placeholder="áo khoác, quần âu..."></div>
+                                                <div class="field"><label>Đối tượng</label><select name="fashion_gender"><option value="">Chưa xác định</option><% [['nam','Nam'],['nu','Nữ'],['unisex','Unisex']].forEach(([v,l]) => { %><option value="<%= v %>" <%= item.fashion_gender === v ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+                                                <div class="field"><label>Mùa phù hợp</label><input name="seasons" maxlength="120" value="<%= item.seasons || '' %>" placeholder="winter, autumn, summer, spring"></div>
+                                                <div class="field"><label>Phong cách</label><input name="styles" maxlength="180" value="<%= item.styles || '' %>" placeholder="minimal, elegant"></div>
+                                                <div class="field"><label>Dịp sử dụng</label><input name="occasions" maxlength="180" value="<%= item.occasions || '' %>" placeholder="formal, work, casual"></div>
+                                                <div class="field"><label>Chất liệu</label><input name="material" maxlength="120" value="<%= item.material || '' %>"></div>
+                                                <div class="field"><label>Độ dày (1–5)</label><input name="thickness" type="number" min="1" max="5" value="<%= item.thickness ?? '' %>"></div>
+                                                <div class="field"><label>Giữ ấm (1–5)</label><input name="warmth" type="number" min="1" max="5" value="<%= item.warmth ?? '' %>"></div>
+                                                <div class="field"><label>Thoáng mát (1–5)</label><input name="breathability" type="number" min="1" max="5" value="<%= item.breathability ?? '' %>"></div>
+                                            </div>
+                                        </section>
+
                                         <section class="variant-editor" aria-labelledby="variantEditorTitle">
                                             <h3 id="variantEditorTitle">Màu sắc và kích cỡ</h3>
                                             <p class="muted">

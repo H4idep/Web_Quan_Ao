@@ -188,6 +188,15 @@ function validateProduct(body) {
         price: text(body.price),
         stock: text(body.stock),
         image_url: text(body.image_url),
+        garment_type: text(body.garment_type) || null,
+        fashion_gender: text(body.fashion_gender) || null,
+        seasons: text(body.seasons) || null,
+        styles: text(body.styles) || null,
+        occasions: text(body.occasions) || null,
+        material: text(body.material) || null,
+        thickness: text(body.thickness) || null,
+        warmth: text(body.warmth) || null,
+        breathability: text(body.breathability) || null,
         variants: variantValidation.variants
     };
 
@@ -239,6 +248,20 @@ function validateProduct(body) {
         !validImageUrl(data.image_url)
     ) {
         errors.image_url = "Ảnh phải là đường dẫn nội bộ hợp lệ hoặc URL HTTPS.";
+    }
+
+    for (const field of ["garment_type", "seasons", "styles", "occasions", "material"]) {
+        if (data[field] && (data[field].length > 180 || /[<>\u0000-\u001F\u007F]/u.test(data[field]))) {
+            errors[field] = "Giá trị không hợp lệ hoặc vượt quá độ dài cho phép.";
+        }
+    }
+    if (data.fashion_gender && !["nam", "nu", "unisex"].includes(data.fashion_gender)) {
+        errors.fashion_gender = "Vui lòng chọn đối tượng hợp lệ.";
+    }
+    for (const field of ["thickness", "warmth", "breathability"]) {
+        if (!data[field]) data[field] = null;
+        else if (!/^[1-5]$/.test(data[field])) errors[field] = "Giá trị phải từ 1 đến 5 hoặc để trống nếu chưa xác định.";
+        else data[field] = Number(data[field]);
     }
 
     return { data, errors };

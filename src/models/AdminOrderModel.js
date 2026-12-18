@@ -71,17 +71,21 @@ const AdminOrderModel = {
         return { rows, total, page, pages, pageSize };
     },
 
-    async detail(id) {
+    async detail(id, userId = null) {
+        const ownerCondition = userId === null ? "" : " AND user_id = ?";
+        const orderParams = userId === null ? [id] : [id, userId];
         const [orders] = await pool.execute(
             `SELECT
                 id, user_id, order_number,
                 customer_name, customer_email, customer_phone,
                 shipping_address, total_amount, status, notes,
+                payment_method, payment_status, payment_reference,
+                DATE_FORMAT(paid_at, '%d/%m/%Y %H:%i') AS paid_text,
                 DATE_FORMAT(created_at, '%d/%m/%Y %H:%i') AS created_text
              FROM orders
-             WHERE id = ?
+             WHERE id = ?${ownerCondition}
              LIMIT 1`,
-            [id]
+            orderParams
         );
 
         if (!orders.length) return null;

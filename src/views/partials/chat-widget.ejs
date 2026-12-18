@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="/css/chatbot.css" />
+<meta name="csrf-token" content="<%= csrfToken %>" />
+<button class="chat-launcher" id="chat-launcher" type="button" aria-label="Mở tư vấn thời trang">💬</button>
+<section class="chat-panel" id="chat-panel" aria-label="Tư vấn thời trang" hidden>
+    <header class="chat-head"><div><strong>Tư vấn thời trang</strong><small>Trợ lý trực tuyến</small></div><button id="chat-close" type="button" aria-label="Đóng">×</button></header>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="chat-suggestions" id="chat-suggestions" aria-label="Gợi ý nhanh">
+        <button type="button" data-chat-suggestion="Tôi muốn tìm áo khoác">Áo khoác</button>
+        <button type="button" data-chat-suggestion="Tôi muốn tìm áo len">Áo len</button>
+        <button type="button" data-chat-suggestion="Tìm sản phẩm dưới 500k">Dưới 500k</button>
+    </div>
+    <form class="chat-form" id="chat-form"><input id="chat-input" maxlength="1200" autocomplete="off" placeholder="Bạn đang tìm sản phẩm nào?" required /><button type="submit">Gửi</button></form>
+</section>
+<script src="/js/chatbot.js" defer></script>
