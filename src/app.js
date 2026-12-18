@@ -57,9 +57,6 @@ app.use(express.static(path.join(__dirname, "public")));
 // Source có public/img và một số đường dẫn cũ dùng /images.
 app.use("/images", express.static(path.join(__dirname, "public", "img")));
 
-// Dự phòng các ảnh vẫn còn ở thư mục images gốc.
-app.use("/images", express.static(path.join(__dirname, "images")));
-
 // Webhook ngân hàng báo đã nhận tiền. PHẢI đặt trước session và CSRF vì
 // ngân hàng không có cookie/CSRF token; route tự xác thực bằng khóa bí mật.
 app.use("/payments", paymentRoutes);
