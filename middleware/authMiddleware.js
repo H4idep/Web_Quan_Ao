@@ -52,10 +52,16 @@ function requireLogin(req, res, next) {
 
 function requireAdmin(req, res, next) {
     if (!res.locals.currentUser) {
+        if (req.accepts("json") || req.get("X-Requested-With") === "XMLHttpRequest") {
+            return res.status(401).json({ success: false, message: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." });
+        }
         return res.redirect("/login");
     }
 
     if (res.locals.currentUser.role !== "admin") {
+        if (req.accepts("json") || req.get("X-Requested-With") === "XMLHttpRequest") {
+            return res.status(403).json({ success: false, message: "Bạn không có quyền thực hiện thao tác quản trị." });
+        }
         return res.status(403).send(
             "Bạn không có quyền truy cập chức năng quản trị."
         );

@@ -5,7 +5,7 @@
 <% const editing = Boolean(item.id); %>
 <form class="edit-form" id="couponForm" method="POST"
     action="<%= editing ? `/admin/coupons/${item.id}` : '/admin/coupons' %>"
-    <%= editing ? 'data-api-method="PUT"' : '' %>>
+    <%= editing ? 'data-api-method="POST"' : '' %>>
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
     <% if (errors.form) { %>
