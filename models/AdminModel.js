@@ -52,7 +52,7 @@ const AdminModel = {
         };
     },
 
-    async list(kind, keyword, requestedPage) {
+    async list(kind, keyword, requestedPage, categoryId = null) {
         const table = tables[kind];
 
         if (!table) {
@@ -60,10 +60,18 @@ const AdminModel = {
         }
 
         const pattern = `%${keyword}%`;
+        const categoryParams = [];
+        let categoryCondition = "";
+        if (kind === "products" && categoryId !== null) {
+            categoryCondition = " AND p.category_id IN (SELECT id FROM categories WHERE id = ? OR parent_id = ?)";
+            categoryParams.push(categoryId, categoryId);
+        }
 
         const [countRows] = await pool.execute(
-            `SELECT COUNT(*) AS total FROM ${table} WHERE name LIKE ?`,
-            [pattern]
+            kind === "products"
+                ? `SELECT COUNT(*) AS total FROM products p WHERE p.name LIKE ?${categoryCondition}`
+                : `SELECT COUNT(*) AS total FROM ${table} WHERE name LIKE ?`,
+            kind === "products" ? [pattern, ...categoryParams] : [pattern]
         );
 
         const total = Number(countRows[0].total);
@@ -79,10 +87,10 @@ const AdminModel = {
                 `SELECT p.*, c.name AS category_name
                  FROM products p
                  JOIN categories c ON c.id = p.category_id
-                 WHERE p.name LIKE ?
+                 WHERE p.name LIKE ?${categoryCondition}
                  ORDER BY p.created_at DESC, p.id DESC
                  LIMIT ${pageSize} OFFSET ${offset}`,
-                [pattern]
+                [pattern, ...categoryParams]
             );
         } else {
             [rows] = await pool.execute(

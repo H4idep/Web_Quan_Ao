@@ -80,13 +80,25 @@ const AdminController = {
         return async (req, res, next) => {
             try {
                 const q = text(req.query.q).slice(0, 100);
+                const rawCategory = text(req.query.categoryId);
+                let categoryId = null;
+                let categories = [];
+                if (kind === "products") {
+                    categories = await AdminModel.categoryOptions();
+                    if (rawCategory) {
+                        if (!validId(rawCategory)) return res.status(400).send("Danh mục không hợp lệ.");
+                        const found = categories.find(item => String(item.id) === rawCategory);
+                        if (!found) return res.status(400).send("Danh mục không tồn tại.");
+                        categoryId = rawCategory;
+                    }
+                }
                 const rawPage = text(req.query.page);
 
                 const page = /^[1-9]\d{0,5}$/.test(rawPage)
                     ? Number(rawPage)
                     : 1;
 
-                const result = await AdminModel.list(kind, q, page);
+                const result = await AdminModel.list(kind, q, page, categoryId);
 
                 return res.render("admin/list", {
                     title: config[kind].label,
@@ -94,6 +106,8 @@ const AdminController = {
                     kind,
                     label: config[kind].label,
                     q,
+                    categories,
+                    categoryId: categoryId || "",
                     ...result
                 });
             } catch (error) {

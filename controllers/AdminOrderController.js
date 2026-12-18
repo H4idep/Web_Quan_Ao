@@ -1,4 +1,5 @@
 const AdminOrderModel = require("../models/AdminOrderModel");
+const CustomerModel = require("../models/CustomerModel");
 
 const {
     STATUSES,
@@ -8,7 +9,7 @@ const {
 } = require("../validators/adminOrderValidator");
 
 async function renderDetail(req, res, options = {}) {
-    const order = await AdminOrderModel.detail(req.params.id);
+    const order = await AdminOrderModel.detail(req.params.id, req.customerOwnerId ?? null);
 
     if (!order) {
         return res.status(404).send("Không tìm thấy đơn hàng.");
@@ -26,6 +27,21 @@ async function renderDetail(req, res, options = {}) {
             reason: options.reason || ""
         }
     );
+}
+
+async function customerOrderDetail(req, res, next) {
+    try {
+        const customer = await CustomerModel.find(req.params.customerId);
+        if (!customer) return res.status(404).send("Khách hàng không tồn tại.");
+        req.customerOwnerId = customer.id;
+        const order = await AdminOrderModel.detail(req.params.orderId, customer.id);
+        if (!order) return res.status(404).send("Không tìm thấy đơn hàng của khách hàng này.");
+        return res.render("admin/orders/detail", {
+            title: `Đơn hàng ${order.order_number}`, active: "customers", order,
+            statuses: STATUSES, nextStatuses: [], error: "", reason: "",
+            backUrl: `/admin/customers/${customer.id}`
+        });
+    } catch (error) { return next(error); }
 }
 
 const AdminOrderController = {
@@ -57,6 +73,7 @@ const AdminOrderController = {
             return next(error);
         }
     },
+    customerOrderDetail,
 
     async changeStatus(req, res, next) {
         try {

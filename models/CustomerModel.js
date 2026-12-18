@@ -108,10 +108,11 @@ const CustomerModel = {
         const [rows] = await pool.execute(
             `SELECT
                 id, order_number, total_amount, status,
+                payment_method, payment_status,
                 customer_name, customer_phone, shipping_address,
                 DATE_FORMAT(created_at, '%d/%m/%Y %H:%i') AS ordered_at
              FROM orders
-             WHERE customer_id = ?
+             WHERE user_id = ?
              ORDER BY created_at DESC, id DESC
              LIMIT ${pageSize} OFFSET ${offset}`,
             [customerId]

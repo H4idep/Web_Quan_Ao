@@ -1,7 +1,7 @@
 <%- include("../partials/header") %>
 
     <div class="order-back">
-        <a href="/admin/orders" class="text-link">← Danh sách đơn hàng</a>
+        <a href="<%= typeof backUrl !== 'undefined' && backUrl ? backUrl : '/admin/orders' %>" class="text-link">← Danh sách đơn hàng</a>
     </div>
 
     <% if (error) { %>

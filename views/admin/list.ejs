@@ -7,9 +7,19 @@
 
                 <input id="q" name="q" value="<%= q %>" maxlength="100" placeholder="Tìm theo tên...">
 
+                <% if (kind === "products") { %>
+                    <label class="sr-only" for="categoryId">Danh mục</label>
+                    <select id="categoryId" name="categoryId">
+                        <option value="">Tất cả danh mục</option>
+                        <% categories.forEach(category => { %>
+                            <option value="<%= category.id %>" <%= String(categoryId) === String(category.id) ? "selected" : "" %>><%= category.name %></option>
+                        <% }) %>
+                    </select>
+                <% } %>
+
                 <button class="btn" type="submit">Tìm kiếm</button>
 
-                <% if (q) { %>
+                <% if (q || categoryId) { %>
                     <a class="text-link" href="/admin/<%= kind %>">Bỏ lọc</a>
                     <% } %>
             </form>
@@ -45,7 +55,7 @@
                     <% if (!rows.length) { %>
                         <tr>
                             <td colspan="<%= kind === 'products' ? 6 : 5 %>" class="empty">
-                                <%= q ? "Không có kết quả phù hợp." : "Chưa có dữ liệu. Hãy thêm mục đầu tiên." %>
+                                <%= q || categoryId ? "Không có kết quả phù hợp." : "Chưa có dữ liệu. Hãy thêm mục đầu tiên." %>
                             </td>
                         </tr>
                         <% } %>
@@ -126,14 +136,14 @@
 
             <div class="row-actions">
                 <% if (page> 1) { %>
-                    <a class="btn small" href="/admin/<%= kind %>?q=<%= encodeURIComponent(q) %>&page=<%= page - 1 %>">
+                    <a class="btn small" href="/admin/<%= kind %>?q=<%= encodeURIComponent(q) %>&categoryId=<%= encodeURIComponent(categoryId || '') %>&page=<%= page - 1 %>">
                         ← Trước
                     </a>
                     <% } %>
 
                         <% if (page < pages) { %>
                             <a class="btn small"
-                                href="/admin/<%= kind %>?q=<%= encodeURIComponent(q) %>&page=<%= page + 1 %>">
+                                href="/admin/<%= kind %>?q=<%= encodeURIComponent(q) %>&categoryId=<%= encodeURIComponent(categoryId || '') %>&page=<%= page + 1 %>">
                                 Sau →
                             </a>
                             <% } %>

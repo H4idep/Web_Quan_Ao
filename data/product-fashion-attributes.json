@@ -1,4 +1,59 @@
 {
+  "5": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "6": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "7": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "8": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "9": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
   "11": {
     "seasons": "spring",
     "styles": "elegent",
@@ -6,5 +61,71 @@
     "thickness": 2,
     "warmth": 3,
     "breathability": 3
+  },
+  "12": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "13": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "14": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "15": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "16": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
+  },
+  "18": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
   }
 }
