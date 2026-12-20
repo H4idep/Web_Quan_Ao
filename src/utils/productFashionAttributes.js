@@ -1,7 +1,13 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 
-const FILE = path.join(__dirname, "..", "data", "product-fashion-attributes.json");
+const FILE = path.join(
+    __dirname,
+    "..",
+    "..",
+    "data",
+    "product-fashion-attributes.json"
+);
 
 async function readAll() {
     try {

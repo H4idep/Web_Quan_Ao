@@ -127,5 +127,16 @@
     "thickness": null,
     "warmth": null,
     "breathability": null
+  },
+  "39": {
+    "garment_type": null,
+    "fashion_gender": null,
+    "seasons": null,
+    "styles": null,
+    "occasions": null,
+    "material": null,
+    "thickness": null,
+    "warmth": null,
+    "breathability": null
   }
 }
